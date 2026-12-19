@@ -14,8 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   npcName: Roman
   dialogueLines:
-  - Hello my name is Roman
-  - How are you?
+  - Hey Oswald, we were just going to get DND started.
+  - We are just waiting on Tommy to get here so we can start the session.
+  - He never said he was going to be late so not sure where he is.
+  - We'll probably have to cancel if he doesnt show up because the ecounter I planned
+    is going to be difficult without him.
+  - Maybe I can find a way to make this a more roleplaying heavy session.
+  - Anyway we also ordered Taco Bell. If you wouldn't mind picking it up.
   typingSpeed: 0.05
   voiceSound: {fileID: 0}
   voicePitch: 1
