@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: NickDialogue
   m_EditorClassIdentifier: 
   npcName: Nick
-  dialogueLines: []
+  dialogueLines:
+  - ....
+  - ....
+  - Oh hey Oswald. What did you say? Sorry.
+  - My brain is on 1% mode right now.
   typingSpeed: 0.05
   voiceSound: {fileID: 0}
   voicePitch: 1

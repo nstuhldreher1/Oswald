@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88bf3746de1ab1248aa514bf1929579f, type: 3}
   m_Name: AlexDialogue
   m_EditorClassIdentifier: 
-  npcName: 
-  dialogueLines: []
+  npcName: Alex
+  dialogueLines:
+  - Hey Oswald, are you going to pick up the Taco Bell or should we?
+  - Ok great, it says it should be ready in 20 minutes.
+  - While you pick up the taco bell we'll level up our characters.
+  - If you want I can level your's up too.
   typingSpeed: 0.05
   voiceSound: {fileID: 0}
   voicePitch: 1

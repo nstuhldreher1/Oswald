@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88bf3746de1ab1248aa514bf1929579f, type: 3}
   m_Name: AndrewDialogue
   m_EditorClassIdentifier: 
-  npcName: 
-  dialogueLines: []
+  npcName: Andrew
+  dialogueLines:
+  - Oh brother, if Tommy doesn't get here soon I'm going to be chezmixed.
   typingSpeed: 0.05
   voiceSound: {fileID: 0}
   voicePitch: 1
