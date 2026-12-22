@@ -14,6 +14,9 @@ public class BattleManager : MonoBehaviour
     private TMP_Text enemyHealthText;
     private SpriteRenderer currentEnemySprite;
     private Animator attackAnimator;
+
+    [SerializeField]
+    private SoundEffectManager soundEffectManager;
     
     private bool isPlayerTurn = true;
 
@@ -248,6 +251,7 @@ public class BattleManager : MonoBehaviour
         if (attackAnimator != null)
         {
             attackAnimator.Play("Base Layer.Attack", 0, 0f);
+            soundEffectManager.PlaySoundEffect("Attack");
         }else
         {
             Debug.LogWarning("Attack Animator is not assigned.");
