@@ -2258,6 +2258,8 @@ MonoBehaviour:
   - groupName: Attack
     audioClips:
     - {fileID: 8300000, guid: c66f33f3a21009f4e875fd885883d466, type: 3}
+    - {fileID: 8300000, guid: 5aa454a5885bd0b4ebf38ffefafc6ae6, type: 3}
+    - {fileID: 8300000, guid: a257e26e3c36003428545259480a9d36, type: 3}
 --- !u!4 &1384193412
 Transform:
   m_ObjectHideFlags: 0
