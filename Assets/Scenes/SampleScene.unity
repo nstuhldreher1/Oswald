@@ -208694,7 +208694,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
-    oldSize: {x: 1.0625, y: 1.5625}
+    oldSize: {x: 0.9375, y: 1.5625}
     newSize: {x: 0.17, y: 0.25}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -208746,7 +208746,7 @@ SpriteRenderer:
   m_SortingLayerID: 1403905167
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 2602417893873568792, guid: 7bb06cc1063436a479b3ff5ae69a8510, type: 3}
+  m_Sprite: {fileID: -9189983692478214975, guid: 178b646aaa96b964a91ec7799cab1857, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -238285,7 +238285,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
-    oldSize: {x: 1.0625, y: 1.5625}
+    oldSize: {x: 0.9375, y: 1.5625}
     newSize: {x: 0.17, y: 0.25}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -238337,7 +238337,7 @@ SpriteRenderer:
   m_SortingLayerID: 1403905167
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 2602417893873568792, guid: 7bb06cc1063436a479b3ff5ae69a8510, type: 3}
+  m_Sprite: {fileID: 7116602673993706669, guid: 56e3d733d0c85854d82a37e3421d9351, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -244150,7 +244150,7 @@ SpriteRenderer:
   m_SortingLayerID: 1403905167
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 2602417893873568792, guid: 7bb06cc1063436a479b3ff5ae69a8510, type: 3}
+  m_Sprite: {fileID: -1227164979422371564, guid: 2013c934d1a045743a0f2d701b4c350a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -244909,8 +244909,8 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
-    oldSize: {x: 1.0625, y: 1.5625}
-    newSize: {x: 0.17, y: 0.25}
+    oldSize: {x: 0.9375, y: 1.5625}
+    newSize: {x: 0.9375, y: 1.5625}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -244961,12 +244961,12 @@ SpriteRenderer:
   m_SortingLayerID: 1403905167
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 2602417893873568792, guid: 7bb06cc1063436a479b3ff5ae69a8510, type: 3}
+  m_Sprite: {fileID: 8959466970606262928, guid: 7424e60c0459e5a499994f2b81e4334d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.17, y: 0.25}
+  m_Size: {x: 0.9375, y: 1.5625}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
