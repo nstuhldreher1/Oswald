@@ -27,6 +27,15 @@ public class PlayerMovement : MonoBehaviour
         }
 
         lastPosition = transform.position;
+        MusicManager musicManager = FindObjectOfType<MusicManager>();
+        if (musicManager != null)
+        {
+            musicManager.PlayMusic("WoodlandTheme");
+        }
+        else
+        {
+            Debug.LogWarning("MusicManager not found in the scene.");
+        }
     }
 
     public void ChangeAnimationState(string newState, float tranitionDuration = 0.3f)
