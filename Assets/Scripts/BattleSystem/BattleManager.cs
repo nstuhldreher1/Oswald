@@ -17,6 +17,9 @@ public class BattleManager : MonoBehaviour
 
     [SerializeField]
     private SoundEffectManager soundEffectManager;
+
+    [SerializeField]
+    private MusicManager musicManager;
     
     private bool isPlayerTurn = true;
 
@@ -38,6 +41,18 @@ public class BattleManager : MonoBehaviour
 
     private void Start()
     {
+        if (musicManager == null)
+        {
+            musicManager = FindObjectOfType<MusicManager>();
+
+            if (musicManager == null)
+            {
+                Debug.LogError("MusicManager was not found.");
+                return;
+            }
+        }
+
+        musicManager.PlayMusic("BattleMusic");
         currentEncounterZoneData = EncounterZoneManager.instance?.GetCurrentEnemyEncounterZoneData();
         currentEnemyData = EncounterZoneManager.instance?.GetCurrentEnemyData();
         if (currentEnemyData == null || currentEncounterZoneData == null)

@@ -342,6 +342,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abf0ed4a9114fa94ba9953e35278aeba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  musicManager: {fileID: 0}
 --- !u!1 &414308459
 GameObject:
   m_ObjectHideFlags: 0
@@ -1203,6 +1204,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abf0ed4a9114fa94ba9953e35278aeba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  musicManager: {fileID: 2049352914}
 --- !u!4 &1732291374
 Transform:
   m_ObjectHideFlags: 0
