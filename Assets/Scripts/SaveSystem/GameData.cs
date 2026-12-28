@@ -13,4 +13,5 @@ public class GameData
     public int experienceToNextLevel;
     public int playerLevel;
     public int playerExperience;
+    public int playerGold;
 }

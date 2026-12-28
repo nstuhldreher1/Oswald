@@ -10,6 +10,7 @@ public class PlayerManager : MonoBehaviour, IDataPersistence
     private int currentPlayerHealth = 100;
     private int currentPlayerSpeed = 5;
     private int playerLevel = 1;
+    private int currentPlayerGold = 0;
     private int playerExperience = 0;
     private int experienceToNextLevel = 100;
     private int maxCatnip = 3;
@@ -69,6 +70,12 @@ public class PlayerManager : MonoBehaviour, IDataPersistence
         PlayerStatsChanged?.Invoke(); 
     }
 
+    public void SetCurrentPlayerGold(int gold)
+    {
+        currentPlayerGold = gold;
+        PlayerStatsChanged?.Invoke();
+    }
+
     public int GetCurrentCatnip()
     {
         return currentCatnip;
@@ -113,6 +120,11 @@ public class PlayerManager : MonoBehaviour, IDataPersistence
     {
         return maxPlayerHealth;
     }
+
+    public int GetPlayerGold()
+    {
+        return currentPlayerGold;
+    }
     public void LoadData(GameData data)
     {
         playerLevel = data.playerLevel;
@@ -123,6 +135,7 @@ public class PlayerManager : MonoBehaviour, IDataPersistence
         playerPosition = data.playerPosition;
         experienceToNextLevel = CalculateExperienceToNextLevel(data.playerLevel);
         playerExperience = data.playerExperience;
+        currentPlayerGold = data.playerGold;
         Debug.Log("Player data loaded: Health = " + currentPlayerHealth + ", Attack = " + currentPlayerAttack + ", Speed = " + currentPlayerSpeed);
     }
     private int CalculateExperienceToNextLevel(int level)
@@ -136,6 +149,7 @@ public class PlayerManager : MonoBehaviour, IDataPersistence
         data.playerPosition = playerPosition;
         data.playerLevel = playerLevel;
         data.playerExperience = playerExperience;
+        data.playerGold = currentPlayerGold;
     }
 
     public void LevelUp()

@@ -12,6 +12,7 @@ public class EnemyManager : MonoBehaviour
     private string currentEnemyName;
     private Sprite currentEnemySprite;
     private int experienceReward;
+    private int goldReward;
     private int enemyLevel;
     public event Action EnemyStatsChanged;
 
@@ -77,6 +78,11 @@ public class EnemyManager : MonoBehaviour
         return enemyLevel;
     }
 
+    public int GetCurrentEnemyGoldReward()
+    {
+        return goldReward;
+    }
+
     public void SetEnemyData(EnemyData data, EncounterZoneData encounterZoneData)
     {
         enemyData = data;
@@ -87,6 +93,7 @@ public class EnemyManager : MonoBehaviour
         currentEnemyAttack = CalculateStatWithLevel(data.attack, enemyLevel);
         currentEnemySpeed = CalculateStatWithLevel(data.speed, enemyLevel);
         experienceReward = calculateExperienceReward(enemyLevel, data.baseExperienceReward);
+        goldReward = calculateGoldReward(enemyLevel);
         EnemyStatsChanged?.Invoke(); // Notify listeners that enemy stats have changed
     }
 
@@ -101,6 +108,16 @@ public class EnemyManager : MonoBehaviour
     public int calculateExperienceReward(int enemyLevel, int baseExperienceReward)
     {
         return baseExperienceReward * Mathf.RoundToInt(Mathf.Pow(enemyLevel, 1.25f)); 
+    }
+
+    public int calculateGoldReward(int enemyLevel)
+    {
+        int baseGold = 10;
+        float levelMultiplier = 1f + (enemyLevel - 1) * 0.15f;
+        float randomMultiplier = UnityEngine.Random.Range(0.9f, 1.2f);
+
+        int gold = Mathf.RoundToInt(baseGold * levelMultiplier * randomMultiplier);
+        return Mathf.Max(1, gold);
     }
 
     public int CalculateStatWithLevel(int baseStat, int level)

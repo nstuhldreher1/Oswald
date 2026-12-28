@@ -6,6 +6,7 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private TMP_Text healthText;
     [SerializeField] private TMP_Text levelText;
     [SerializeField] private TMP_Text experienceText;
+    [SerializeField] private TMP_Text goldText;
     [SerializeField] private TMP_Text catnipText;
     private void OnEnable()
     {
@@ -30,6 +31,7 @@ public class PlayerHUD : MonoBehaviour
         levelText.text = "Lvl: " + PlayerManager.instance.GetCurrentPlayerLevel();
         experienceText.text = "EXP: " + PlayerManager.instance.GetCurrentPlayerExperience() + "/" + PlayerManager.instance.GetExperienceToNextLevel();
         catnipText.text = "Catnip: " + PlayerManager.instance.GetCurrentCatnip();
+        goldText.text = "Gold: " + PlayerManager.instance.GetPlayerGold();
     }
 
 }

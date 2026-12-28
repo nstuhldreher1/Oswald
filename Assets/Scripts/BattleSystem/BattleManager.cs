@@ -143,6 +143,7 @@ public class BattleManager : MonoBehaviour
         {
             Debug.Log("Enemy defeated!");
             AddExperienceReward();
+            AddGoldReward();
             yield return StartCoroutine(TypeWriterEffect(EnemyManager.instance.GetCurrentEnemyName() + " has been defeated!", 0.03f));
             EndBattle();
             yield break;
@@ -244,6 +245,13 @@ public class BattleManager : MonoBehaviour
             PlayerManager.instance.LevelUp();
             Debug.Log("Player leveled up to level " + PlayerManager.instance.GetCurrentPlayerLevel());
         }
+    }
+
+    private void AddGoldReward()
+    {
+        int currentGold = PlayerManager.instance.GetPlayerGold();
+        int enemyReward = EnemyManager.instance.GetCurrentEnemyGoldReward();
+        PlayerManager.instance.SetCurrentPlayerGold(currentGold + enemyReward);
     }
 
     private IEnumerator animateAttack()
