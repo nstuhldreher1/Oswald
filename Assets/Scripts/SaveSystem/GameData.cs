@@ -14,4 +14,5 @@ public class GameData
     public int playerLevel;
     public int playerExperience;
     public int playerGold;
+    public Weapons equippedWeapon;
 }

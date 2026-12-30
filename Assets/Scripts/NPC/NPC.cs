@@ -10,11 +10,18 @@ public class NPC : MonoBehaviour, IInteractable
     public TMP_Text dialogueText;
     public Image portraitImage;
     public GameObject interactablePopupText;
+    [SerializeField] private bool shopKeeper;
+    [SerializeField] private NPCQuestion shopKeeperController;
     private int dialogueIndex;
     private bool isTyping, isDialogueActive;
 
 
    public bool CanInteract(){
+        if (shopKeeper && shopKeeperController != null)
+        {
+            return shopKeeperController.CanInteract();
+        }
+
         return !isDialogueActive;
    }
 
@@ -22,10 +29,27 @@ public class NPC : MonoBehaviour, IInteractable
         if(dialogueData == null){
             return;
         }
+        if(shopKeeper && shopKeeperController != null){
+            shopKeeperController.Interact();
+            return;
+        }
         if(isDialogueActive){
             NextLine();
         } else {
             StartDialogue();
+        }
+   }
+
+   private void Awake()
+   {
+        if (shopKeeper && shopKeeperController == null)
+        {
+            shopKeeperController = GetComponent<NPCQuestion>();
+        }
+
+        if (shopKeeperController != null)
+        {
+            shopKeeperController.Initialize(dialogueData, dialoguePanel, dialogueText);
         }
    }
 
@@ -40,7 +64,7 @@ public class NPC : MonoBehaviour, IInteractable
         isDialogueActive = true;
         dialogueIndex = 0;
         dialoguePanel.SetActive(true);
-        StartCoroutine(TypeLine());
+        StartCoroutine(TypeLine(dialogueData.dialogueLines[dialogueIndex]));
 
     }
 
@@ -57,7 +81,7 @@ public class NPC : MonoBehaviour, IInteractable
             dialogueIndex++;
             if (dialogueIndex < dialogueData.dialogueLines.Length)
             {
-                StartCoroutine(TypeLine());
+                StartCoroutine(TypeLine(dialogueData.dialogueLines[dialogueIndex]));
             }
             else
             {
@@ -66,11 +90,10 @@ public class NPC : MonoBehaviour, IInteractable
         }
     }
 
-    IEnumerator TypeLine(){
+    IEnumerator TypeLine(string line){
         isTyping = true;
         dialogueText.SetText(dialogueData.npcName + ": ");
-
-        foreach (char letter in dialogueData.dialogueLines[dialogueIndex])
+        foreach (char letter in line.ToCharArray())
         { 
             dialogueText.text += letter;
             yield return new WaitForSeconds(dialogueData.typingSpeed);

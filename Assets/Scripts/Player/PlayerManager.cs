@@ -15,6 +15,7 @@ public class PlayerManager : MonoBehaviour, IDataPersistence
     private int experienceToNextLevel = 100;
     private int maxCatnip = 3;
     private int currentCatnip = 3;
+    private Weapons equippedWeapon;
     private Vector2 playerPosition;
     public event Action PlayerStatsChanged;
 
@@ -28,6 +29,15 @@ public class PlayerManager : MonoBehaviour, IDataPersistence
         {
             instance = this;
             DontDestroyOnLoad(gameObject);
+        }
+
+        if (equippedWeapon == null)
+        {
+            equippedWeapon = Weapons.CreateInstance<Weapons>();
+            equippedWeapon.name = "Bare Hands";
+            equippedWeapon.weaponName = "Bare Hands";
+            equippedWeapon.damageBonus = 0;
+            PlayerStatsChanged?.Invoke(); // Notify listeners that player stats have changed
         }
     }
     public void SetCurrentPlayerHealth(int health)
@@ -74,6 +84,12 @@ public class PlayerManager : MonoBehaviour, IDataPersistence
     {
         currentPlayerGold = gold;
         PlayerStatsChanged?.Invoke();
+    }
+
+    public void SetEquippedWeapon(Weapons weapon)
+    {
+        equippedWeapon = weapon;
+        PlayerStatsChanged?.Invoke(); 
     }
 
     public int GetCurrentCatnip()
@@ -125,17 +141,22 @@ public class PlayerManager : MonoBehaviour, IDataPersistence
     {
         return currentPlayerGold;
     }
+    public Weapons GetEquippedWeapon()
+    {
+        return equippedWeapon;
+    }
     public void LoadData(GameData data)
     {
         playerLevel = data.playerLevel;
         maxPlayerHealth = CalculateHealthWithLevel(data.maxPlayerHealth, data.playerLevel);
         currentPlayerHealth = data.playerHealth;
-        currentPlayerAttack = CalculateStatWithLevel(data.playerAttack, data.playerLevel);
+        currentPlayerAttack = CalculateAttackWithLevel(data.playerAttack, data.playerLevel);
         currentPlayerSpeed = CalculateStatWithLevel(data.playerSpeed, data.playerLevel);
         playerPosition = data.playerPosition;
         experienceToNextLevel = CalculateExperienceToNextLevel(data.playerLevel);
         playerExperience = data.playerExperience;
         currentPlayerGold = data.playerGold;
+        equippedWeapon = data.equippedWeapon;
         Debug.Log("Player data loaded: Health = " + currentPlayerHealth + ", Attack = " + currentPlayerAttack + ", Speed = " + currentPlayerSpeed);
     }
     private int CalculateExperienceToNextLevel(int level)
@@ -150,6 +171,7 @@ public class PlayerManager : MonoBehaviour, IDataPersistence
         data.playerLevel = playerLevel;
         data.playerExperience = playerExperience;
         data.playerGold = currentPlayerGold;
+        data.equippedWeapon = equippedWeapon;
     }
 
     public void LevelUp()
@@ -174,6 +196,15 @@ public class PlayerManager : MonoBehaviour, IDataPersistence
     public int CalculateStatWithLevel(int baseStat, int level)
     {
         return Mathf.RoundToInt(baseStat + (baseStat * 0.15f * (level - 1)));
+    }
+
+    public int CalculateAttackWithLevel(int baseAttack, int level)
+    {
+        if (equippedWeapon != null)
+        {
+            baseAttack += equippedWeapon.damageBonus;
+        }
+        return Mathf.RoundToInt(baseAttack + (baseAttack * 0.15f * (level - 1)));
     }
 
      private int CalculateHealthWithLevel(int baseHealth, int level)

@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2e6a6e67b5eaede4bfd182302cf1aea, type: 3}
   m_Name: BronzeClaws
   m_EditorClassIdentifier: 
-  damageBonus: 0
-  weaponName: 
+  damageBonus: 3
+  weaponName: ' Bronze Claws'

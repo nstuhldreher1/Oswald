@@ -8,6 +8,7 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private TMP_Text experienceText;
     [SerializeField] private TMP_Text goldText;
     [SerializeField] private TMP_Text catnipText;
+    [SerializeField] private TMP_Text weaponText;
     private void OnEnable()
     {
         if(PlayerManager.instance == null)
@@ -32,6 +33,11 @@ public class PlayerHUD : MonoBehaviour
         experienceText.text = "EXP: " + PlayerManager.instance.GetCurrentPlayerExperience() + "/" + PlayerManager.instance.GetExperienceToNextLevel();
         catnipText.text = "Catnip: " + PlayerManager.instance.GetCurrentCatnip();
         goldText.text = "Gold: " + PlayerManager.instance.GetPlayerGold();
+        if (weaponText != null)
+        {
+            Weapons equippedWeapon = PlayerManager.instance.GetEquippedWeapon();
+            weaponText.text = "Weapon: " + (equippedWeapon != null ? equippedWeapon.weaponName : "Bare Hands");
+        }
     }
 
 }
