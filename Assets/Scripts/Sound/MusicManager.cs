@@ -22,6 +22,7 @@ public class MusicManager : MonoBehaviour
             musicSource.Stop();
         }
         musicSource.clip = clip;
+        musicSource.loop = true;
         musicSource.Play();
     }
 
